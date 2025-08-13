@@ -1,6 +1,6 @@
 opam-version: "2.0"
 maintainer: "pierre.roux@onera.fr"
-version: "dev"
+version: "8.20.dev"
 
 homepage: "https://github.com/coq-community/bignums"
 dev-repo: "git+https://github.com/coq-community/bignums.git"
@@ -19,8 +19,9 @@ install: [
 ]
 depends: [
   "ocaml"
-  "rocq-core" {>= "9.0" & < "9.1~"}
-  "rocq-stdlib"
+  (("rocq-core" {>= "9.0" & < "9.1~"} &
+  "rocq-stdlib")
+  | "coq" {>= "8.20" & < "8.21~"})
 ]
 
 tags: [
